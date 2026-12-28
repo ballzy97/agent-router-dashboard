@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "Castle Game",
+  "generated_at": "2026-12-28T14:02:14.295Z",
+  "source": "Master Workflow Register #10 (initial snapshot)",
+  "task_summary": {
+    "done": 12,
+    "partial": 1,
+    "pending": 4
+  },
+  "task_ids": [
+    {
+      "id": "WF-00",
+      "state": "done"
+    },
+    {
+      "id": "LL-001",
+      "state": "done"
+    },
+    {
+      "id": "LL-011",
+      "state": "done"
+    },
+    {
+      "id": "LL-002",
+      "state": "done"
+    },
+    {
+      "id": "LL-003",
+      "state": "done"
+    },
+    {
+      "id": "LL-004",
+      "state": "done"
+    },
+    {
+      "id": "LL-005",
+      "state": "done"
+    },
+    {
+      "id": "LL-006",
+      "state": "done"
+    },
+    {
+      "id": "LL-007",
+      "state": "done"
+    },
+    {
+      "id": "LL-008",
+      "state": "done"
+    },
+    {
+      "id": "LL-009",
+      "state": "partial"
+    },
+    {
+      "id": "LL-010",
+      "state": "done"
+    },
+    {
+      "id": "LL-012",
+      "state": "done"
+    },
+    {
+      "id": "QA-01",
+      "state": "pending"
+    },
+    {
+      "id": "QA-02",
+      "state": "pending"
+    },
+    {
+      "id": "QA-03",
+      "state": "pending"
+    },
+    {
+      "id": "GOV-01",
+      "state": "pending"
+    }
+  ],
+  "validation_history": [],
+  "agents": {
+    "connected": false,
+    "message": "No live agent heartbeat or usage telemetry configured"
+  },
+  "checkpoints": {
+    "connected": false,
+    "message": "No automated checkpoint feed configured"
+  }
+}
