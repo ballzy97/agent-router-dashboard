@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "project": "Castle Game",
+  "status": "UNKNOWN",
+  "message": "Awaiting first authorized publisher report",
+  "published_at": null,
+  "workflow": "Godot 4.8 validation"
+}
