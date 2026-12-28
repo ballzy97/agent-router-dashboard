@@ -121,5 +121,36 @@
     ]
   },
   "milestone_snapshot_at": "2026-12-29",
-  "milestone_source_note": "Evidence states checked against Castle Game issue #10 on 2026-12-29. Feed generated_at remains the original publication timestamp because this is a manually updated historical snapshot, not an automated live publisher."
+  "milestone_source_note": "Evidence states checked against Castle Game issue #10 on 2026-12-29. Feed generated_at remains the original publication timestamp because this is a manually updated historical snapshot, not an automated live publisher.",
+  "branch_run_plan": [
+    {
+      "branch": "movement",
+      "workstream": "Endurance + PNG integration (PR #26)",
+      "minimum_required": 2,
+      "verified_passed": 0,
+      "note": "Requires green CI for final branch commit, then green CI on integrated main. Earlier branch passes exist but do not verify the pending final PR commit. Actual run status not independently checked."
+    },
+    {
+      "branch": "economy",
+      "workstream": "Previously integrated economy",
+      "minimum_required": 2,
+      "verified_passed": 2,
+      "note": "Historical branch/main green CI evidenced in Castle register #10; no new runs required unless modified."
+    },
+    {
+      "branch": "combat",
+      "workstream": "Previously integrated combat",
+      "minimum_required": 2,
+      "verified_passed": 2,
+      "note": "Historical branch/main green CI evidenced in register; changes require revalidation."
+    },
+    {
+      "branch": "interface",
+      "workstream": "Previously integrated interface",
+      "minimum_required": 2,
+      "verified_passed": 2,
+      "note": "Historical branch/main green CI evidenced in register; changes require revalidation."
+    }
+  ],
+  "branch_run_plan_note": "Minimum CI gates, not actual number of workflow invocations or retry forecast. Historical manually reviewed issue #10; freshness of CI status is not independently confirmed."
 }
