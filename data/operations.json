@@ -86,5 +86,40 @@
   "checkpoints": {
     "connected": false,
     "message": "No automated checkpoint feed configured"
-  }
+  },
+  "milestone": {
+    "id": "castle-pre-physical-playtest",
+    "name": "Castle Game · Next physical playtest readiness",
+    "source": "https://github.com/ballzy97/castle-game/issues/10",
+    "method": "Equal-weight binary evidence gates; partial counts as 0 until verified complete. Snapshot is not live.",
+    "gates": [
+      {
+        "id": "features",
+        "label": "Required gameplay workstreams integrated and CI-verified",
+        "state": "done"
+      },
+      {
+        "id": "endurance",
+        "label": "5,000-tick endurance test passed",
+        "state": "done"
+      },
+      {
+        "id": "screenshots",
+        "label": "PNG snapshot workflow produces test evidence",
+        "state": "done"
+      },
+      {
+        "id": "final-ci",
+        "label": "Latest endurance and snapshot changes integrated into main with green CI",
+        "state": "pending"
+      },
+      {
+        "id": "handoff",
+        "label": "Windows playtest package and owner handoff fully ready",
+        "state": "partial"
+      }
+    ]
+  },
+  "milestone_snapshot_at": "2026-12-29",
+  "milestone_source_note": "Evidence states checked against Castle Game issue #10 on 2026-12-29. Feed generated_at remains the original publication timestamp because this is a manually updated historical snapshot, not an automated live publisher."
 }
