@@ -152,5 +152,113 @@
       "note": "Historical branch/main green CI evidenced in register; changes require revalidation."
     }
   ],
-  "branch_run_plan_note": "Minimum CI gates, not actual number of workflow invocations or retry forecast. Historical manually reviewed issue #10; freshness of CI status is not independently confirmed."
+  "branch_run_plan_note": "Minimum CI gates, not actual number of workflow invocations or retry forecast. Historical manually reviewed issue #10; freshness of CI status is not independently confirmed.",
+  "workflow_run_history": {
+    "source": "https://api.github.com/repos/ballzy97/castle-game/actions/runs",
+    "captured_at": "2026-12-29",
+    "total_runs": 163,
+    "completed_runs": 162,
+    "successful_runs": 69,
+    "branches": [
+      {
+        "branch": "main",
+        "total": 83,
+        "completed": 82,
+        "success": 34,
+        "failure": 10,
+        "cancelled": 38,
+        "in_progress": 1
+      },
+      {
+        "branch": "graphics",
+        "total": 26,
+        "completed": 26,
+        "success": 15,
+        "failure": 3,
+        "cancelled": 8,
+        "in_progress": 0
+      },
+      {
+        "branch": "movement",
+        "total": 19,
+        "completed": 19,
+        "success": 9,
+        "failure": 1,
+        "cancelled": 9,
+        "in_progress": 0
+      },
+      {
+        "branch": "economy",
+        "total": 16,
+        "completed": 16,
+        "success": 3,
+        "failure": 1,
+        "cancelled": 12,
+        "in_progress": 0
+      },
+      {
+        "branch": "interface",
+        "total": 4,
+        "completed": 4,
+        "success": 1,
+        "failure": 1,
+        "cancelled": 2,
+        "in_progress": 0
+      },
+      {
+        "branch": "opponent",
+        "total": 4,
+        "completed": 4,
+        "success": 1,
+        "failure": 1,
+        "cancelled": 2,
+        "in_progress": 0
+      },
+      {
+        "branch": "balance",
+        "total": 3,
+        "completed": 3,
+        "success": 3,
+        "failure": 0,
+        "cancelled": 0,
+        "in_progress": 0
+      },
+      {
+        "branch": "visuals",
+        "total": 3,
+        "completed": 3,
+        "success": 1,
+        "failure": 0,
+        "cancelled": 2,
+        "in_progress": 0
+      },
+      {
+        "branch": "combat",
+        "total": 2,
+        "completed": 2,
+        "success": 1,
+        "failure": 0,
+        "cancelled": 1,
+        "in_progress": 0
+      },
+      {
+        "branch": "bases",
+        "total": 2,
+        "completed": 2,
+        "success": 1,
+        "failure": 0,
+        "cancelled": 1,
+        "in_progress": 0
+      },
+      {
+        "branch": "plugins",
+        "total": 1,
+        "completed": 1,
+        "success": 0,
+        "failure": 1,
+        "cancelled": 0,
+        "in_progress": 0
+      }
+    ]
+  }
 }
