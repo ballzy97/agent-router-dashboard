@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "Castle Game",
-  "generated_at": "2026-12-28T14:02:14.295Z",
-  "source": "Master Workflow Register #10 (initial snapshot)",
+  "generated_at": "2026-12-28T14:52:48.374Z",
+  "source": "Master Workflow Register #10 (synchronized checkpoint)",
   "task_summary": {
-    "done": 12,
-    "partial": 1,
-    "pending": 4
+    "done": 15,
+    "partial": 2,
+    "pending": 0
   },
   "task_ids": [
     {
@@ -51,7 +51,7 @@
     },
     {
       "id": "LL-009",
-      "state": "partial"
+      "state": "done"
     },
     {
       "id": "LL-010",
@@ -63,19 +63,19 @@
     },
     {
       "id": "QA-01",
-      "state": "pending"
+      "state": "done"
     },
     {
       "id": "QA-02",
-      "state": "pending"
+      "state": "done"
     },
     {
       "id": "QA-03",
-      "state": "pending"
+      "state": "partial"
     },
     {
       "id": "GOV-01",
-      "state": "pending"
+      "state": "partial"
     }
   ],
   "validation_history": [],
@@ -89,39 +89,31 @@
   },
   "milestone": {
     "id": "castle-pre-physical-playtest",
-    "name": "Castle Game · Next physical playtest readiness",
+    "name": "Castle Game · Owner physical playtest readiness",
     "source": "https://github.com/ballzy97/castle-game/issues/10",
-    "method": "Equal-weight binary evidence gates; partial counts as 0 until verified complete. Snapshot is not live.",
+    "qa_policy": "code-and-startup-only",
+    "state": "awaiting-owner-physical-playtest",
     "gates": [
       {
         "id": "features",
-        "label": "Required gameplay workstreams integrated and CI-verified",
+        "label": "Integrated workstreams",
         "state": "done"
       },
       {
-        "id": "endurance",
-        "label": "5,000-tick endurance test passed",
+        "id": "code-startup",
+        "label": "Code validation and minimal startup",
         "state": "done"
       },
       {
-        "id": "screenshots",
-        "label": "PNG snapshot workflow produces test evidence",
-        "state": "done"
-      },
-      {
-        "id": "final-ci",
-        "label": "Latest endurance and snapshot changes integrated into main with green CI",
+        "id": "physical-acceptance",
+        "label": "Owner physical playtest acceptance",
         "state": "pending"
-      },
-      {
-        "id": "handoff",
-        "label": "Windows playtest package and owner handoff fully ready",
-        "state": "partial"
       }
-    ]
+    ],
+    "note": "Historical endurance and screenshot evidence archived; no longer required QA gates. Automated CI does not prove physical gameplay."
   },
-  "milestone_snapshot_at": "2026-12-29",
-  "milestone_source_note": "Evidence states checked against Castle Game issue #10 on 2026-12-29. Feed generated_at remains the original publication timestamp because this is a manually updated historical snapshot, not an automated live publisher.",
+  "milestone_snapshot_at": "2026-12-28T14:52:48.374Z",
+  "milestone_source_note": "Synchronized from current master register; automated updates are triggered by register changes and scheduled fallback.",
   "branch_run_plan": [
     {
       "branch": "movement",
@@ -260,5 +252,6 @@
         "in_progress": 0
       }
     ]
-  }
+  },
+  "source_issue_updated_at": "2026-12-28T14:45:56Z"
 }
