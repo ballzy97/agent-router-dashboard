@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "project": "Castle Game",
+  "generated_at": "2026-12-29T00:00:00+10:00",
+  "source": "GitHub Actions historical snapshot; automated publisher pending first scheduled run",
+  "scope": {
+    "branch": "main",
+    "window_start": null,
+    "window_end": null,
+    "window_days": null
+  },
+  "completeness": {
+    "runs_paginated": true,
+    "merged_prs_paginated": false,
+    "jobs_complete": false
+  },
+  "metrics": {
+    "runs_per_integrated_commit": {
+      "value": null,
+      "runs": null,
+      "integrations": null,
+      "state": "unavailable"
+    },
+    "cancelled_run_pct": {
+      "value": 46.34,
+      "cancelled": 38,
+      "completed": 82,
+      "state": "historical"
+    },
+    "job_minutes_per_successful_integration": {
+      "value": null,
+      "job_minutes": null,
+      "successful_integrations": null,
+      "state": "unavailable",
+      "measurement": "measured job-minutes (not billed minutes)"
+    },
+    "verified_head_coverage_pct": {
+      "value": null,
+      "verified_integrations": null,
+      "integrations": null,
+      "state": "unavailable"
+    }
+  },
+  "limitations": "Historical snapshot; automated 30-day publisher will replace this after its first successful run."
+}
