@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "scope": "Castle Game and agent workflow tooling",
+  "snapshot_date": "2026-12-29",
+  "visibility": "public-safe metadata only",
+  "usage_definition": "in_use_now requires a fresh, explicit run/session evidence timestamp; configured or previously used does not count",
+  "usage_window_minutes": 60,
+  "tools": [
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions validation",
+      "category": "ci",
+      "lifecycle": "operational",
+      "usage": "unverified",
+      "evidence": "https://github.com/ballzy97/castle-game/issues/10",
+      "overlaps_with": [
+        "castle-ci-reviewer"
+      ],
+      "review": "Check duplication between CI reviewer and workflow reporter"
+    },
+    {
+      "id": "workflow-register",
+      "name": "Master workflow register",
+      "category": "coordination",
+      "lifecycle": "operational",
+      "usage": "unverified",
+      "evidence": "https://github.com/ballzy97/castle-game/issues/10",
+      "overlaps_with": [
+        "branch-ledger"
+      ],
+      "review": "Keep task truth here; branch ledger only describes changes"
+    },
+    {
+      "id": "agent-dashboard",
+      "name": "Agent Router dashboard",
+      "category": "observability",
+      "lifecycle": "operational",
+      "usage": "unverified",
+      "evidence": "https://github.com/ballzy97/agent-router-dashboard",
+      "overlaps_with": [
+        "castle-ci-reviewer"
+      ],
+      "review": "Avoid duplicating status polling and summaries"
+    },
+    {
+      "id": "castle-playtest-developer",
+      "name": "Castle Playtest Developer automation",
+      "category": "agent",
+      "lifecycle": "operational",
+      "usage": "unverified",
+      "evidence": "https://github.com/ballzy97/castle-game/issues/10",
+      "overlaps_with": [
+        "castle-ci-reviewer",
+        "castle-playtest-audit"
+      ],
+      "review": "Ensure each scheduled job has one responsibility"
+    },
+    {
+      "id": "castle-ci-reviewer",
+      "name": "Castle CI Reviewer automation",
+      "category": "agent",
+      "lifecycle": "operational",
+      "usage": "unverified",
+      "evidence": "https://github.com/ballzy97/castle-game/issues/10",
+      "overlaps_with": [
+        "castle-playtest-developer",
+        "github-actions"
+      ],
+      "review": "Do not rerun successful checks"
+    },
+    {
+      "id": "castle-playtest-audit",
+      "name": "Castle Playtest Audit automation",
+      "category": "agent",
+      "lifecycle": "operational",
+      "usage": "unverified",
+      "evidence": "https://github.com/ballzy97/castle-game/issues/10",
+      "overlaps_with": [
+        "castle-playtest-developer"
+      ],
+      "review": "Keep independent audit read-only"
+    },
+    {
+      "id": "branch-ledger",
+      "name": "Branch change ledger",
+      "category": "documentation",
+      "lifecycle": "staged",
+      "usage": "not_active",
+      "evidence": "https://github.com/ballzy97/castle-game/pull/32",
+      "overlaps_with": [
+        "workflow-register"
+      ],
+      "review": "plugins-only until owner approves rollout"
+    },
+    {
+      "id": "citadel",
+      "name": "Citadel balance dashboard",
+      "category": "balancing",
+      "lifecycle": "planned_or_in_development",
+      "usage": "unverified",
+      "evidence": null,
+      "overlaps_with": [
+        "agent-dashboard"
+      ],
+      "review": "Verify source and implementation before marking operational"
+    },
+    {
+      "id": "faction-graphics-pipeline",
+      "name": "Eight-faction asset and agent pipeline",
+      "category": "production",
+      "lifecycle": "planned",
+      "usage": "not_active",
+      "evidence": "https://github.com/ballzy97/castle-game/issues/30",
+      "overlaps_with": [],
+      "review": "Wait for owner playtest feedback"
+    }
+  ],
+  "activity_events": []
+}
