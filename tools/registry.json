@@ -113,6 +113,18 @@
       "evidence": "https://github.com/ballzy97/castle-game/issues/30",
       "overlaps_with": [],
       "review": "Wait for owner playtest feedback"
+    },
+    {
+      "id": "castle-nested-files",
+      "name": "Castle Nested Files",
+      "category": "skill",
+      "lifecycle": "operational",
+      "usage": "unverified",
+      "evidence": null,
+      "overlaps_with": [
+        "github-actions"
+      ],
+      "review": "On-demand, read-only comparison of Godot project layouts and partial file copies. Use existing validation for enforcement. No recurring job or log."
     }
   ],
   "activity_events": []
