@@ -1,165 +1,105 @@
 {
   "schema_version": 1,
   "project": "Castle Game",
-  "generated_at": "2026-12-28T14:52:48.374Z",
-  "source": "Master Workflow Register #10 (synchronized checkpoint)",
-  "task_summary": {
-    "done": 15,
-    "partial": 2,
-    "pending": 0
-  },
-  "task_ids": [
-    {
-      "id": "WF-00",
-      "state": "done"
-    },
-    {
-      "id": "LL-001",
-      "state": "done"
-    },
-    {
-      "id": "LL-011",
-      "state": "done"
-    },
-    {
-      "id": "LL-002",
-      "state": "done"
-    },
-    {
-      "id": "LL-003",
-      "state": "done"
-    },
-    {
-      "id": "LL-004",
-      "state": "done"
-    },
-    {
-      "id": "LL-005",
-      "state": "done"
-    },
-    {
-      "id": "LL-006",
-      "state": "done"
-    },
-    {
-      "id": "LL-007",
-      "state": "done"
-    },
-    {
-      "id": "LL-008",
-      "state": "done"
-    },
-    {
-      "id": "LL-009",
-      "state": "done"
-    },
-    {
-      "id": "LL-010",
-      "state": "done"
-    },
-    {
-      "id": "LL-012",
-      "state": "done"
-    },
-    {
-      "id": "QA-01",
-      "state": "done"
-    },
-    {
-      "id": "QA-02",
-      "state": "done"
-    },
-    {
-      "id": "QA-03",
-      "state": "partial"
-    },
-    {
-      "id": "GOV-01",
-      "state": "partial"
-    }
-  ],
-  "validation_history": [],
-  "agents": {
-    "connected": false,
-    "message": "No live agent heartbeat or usage telemetry configured"
-  },
-  "checkpoints": {
-    "connected": false,
-    "message": "No automated checkpoint feed configured"
-  },
+  "generated_at": "2026-12-29T01:21:07.600Z",
+  "verified_at": "2026-12-29T01:21:07.600Z",
+  "last_changed_at": "2026-12-29T01:21:07.600Z",
+  "source": "Canonical Castle workflow — sanitized verified snapshot",
   "milestone": {
-    "id": "castle-pre-physical-playtest",
-    "name": "Castle Game · Owner physical playtest readiness",
-    "source": "https://github.com/ballzy97/castle-game/issues/10",
+    "id": "castle-plugin-integration",
+    "name": "Castle Game · Plugin integration",
+    "state": "manual-integration-in-progress",
     "qa_policy": "code-and-startup-only",
-    "state": "awaiting-owner-physical-playtest",
+    "required_total": 6,
     "gates": [
       {
-        "id": "features",
-        "label": "Integrated workstreams",
+        "id": "PLUG-01",
+        "label": "Governance and consumer migration",
+        "state": "partial"
+      },
+      {
+        "id": "PLUG-02",
+        "label": "Repository cleanup and change ledger",
         "state": "done"
       },
       {
-        "id": "code-startup",
-        "label": "Code validation and minimal startup",
-        "state": "done"
+        "id": "PLUG-03",
+        "label": "Dashboard measurement migration",
+        "state": "partial"
       },
       {
-        "id": "physical-acceptance",
-        "label": "Owner physical playtest acceptance",
+        "id": "PLUG-04",
+        "label": "Parallel agent controls",
+        "state": "pending"
+      },
+      {
+        "id": "PLUG-05",
+        "label": "Citadel balance editor",
+        "state": "pending"
+      },
+      {
+        "id": "PLUG-06",
+        "label": "Execution and release gates",
         "state": "pending"
       }
     ],
-    "note": "Historical endurance and screenshot evidence archived; no longer required QA gates. Automated CI does not prove physical gameplay."
+    "note": "Only independently verified completed packets count. This is the tooling transition, not a physical gameplay milestone."
   },
-  "milestone_snapshot_at": "2026-12-28T14:52:48.374Z",
-  "milestone_source_note": "Synchronized from current master register; automated updates are triggered by register changes and scheduled fallback.",
-  "branch_run_plan": [
+  "previous_milestone": {
+    "name": "Playtest build",
+    "state": "published",
+    "completed": 3,
+    "total": 3,
+    "owner_accepted": true
+  },
+  "task_summary": {
+    "done": 1,
+    "partial": 2,
+    "pending": 3
+  },
+  "task_ids": [
     {
-      "branch": "movement",
-      "workstream": "Endurance + PNG integration (PR #26)",
-      "minimum_required": 2,
-      "verified_passed": 0,
-      "note": "Requires green CI for final branch commit, then green CI on integrated main. Earlier branch passes exist but do not verify the pending final PR commit. Actual run status not independently checked."
+      "id": "PLUG-01",
+      "state": "partial"
     },
     {
-      "branch": "economy",
-      "workstream": "Previously integrated economy",
-      "minimum_required": 2,
-      "verified_passed": 2,
-      "note": "Historical branch/main green CI evidenced in Castle register #10; no new runs required unless modified."
+      "id": "PLUG-02",
+      "state": "done"
     },
     {
-      "branch": "combat",
-      "workstream": "Previously integrated combat",
-      "minimum_required": 2,
-      "verified_passed": 2,
-      "note": "Historical branch/main green CI evidenced in register; changes require revalidation."
+      "id": "PLUG-03",
+      "state": "partial"
     },
     {
-      "branch": "interface",
-      "workstream": "Previously integrated interface",
-      "minimum_required": 2,
-      "verified_passed": 2,
-      "note": "Historical branch/main green CI evidenced in register; changes require revalidation."
+      "id": "PLUG-04",
+      "state": "pending"
+    },
+    {
+      "id": "PLUG-05",
+      "state": "pending"
+    },
+    {
+      "id": "PLUG-06",
+      "state": "pending"
     }
   ],
-  "branch_run_plan_note": "Minimum CI gates, not actual number of workflow invocations or retry forecast. Historical manually reviewed issue #10; freshness of CI status is not independently confirmed.",
   "workflow_run_history": {
-    "source": "https://api.github.com/repos/ballzy97/castle-game/actions/runs",
-    "captured_at": "2026-12-29",
-    "total_runs": 163,
-    "completed_runs": 162,
-    "successful_runs": 69,
+    "source": "GitHub Actions API (unique workflow run IDs)",
+    "captured_at": "2026-12-29T01:21:07.600Z",
+    "total_runs": 171,
+    "completed_runs": 170,
+    "successful_runs": 74,
+    "complete": true,
     "branches": [
       {
         "branch": "main",
-        "total": 83,
-        "completed": 82,
-        "success": 34,
+        "total": 88,
+        "completed": 88,
+        "success": 38,
         "failure": 10,
-        "cancelled": 38,
-        "in_progress": 1
+        "cancelled": 40,
+        "in_progress": 0,
+        "other_completed": 0
       },
       {
         "branch": "graphics",
@@ -168,7 +108,8 @@
         "success": 15,
         "failure": 3,
         "cancelled": 8,
-        "in_progress": 0
+        "in_progress": 0,
+        "other_completed": 0
       },
       {
         "branch": "movement",
@@ -177,7 +118,8 @@
         "success": 9,
         "failure": 1,
         "cancelled": 9,
-        "in_progress": 0
+        "in_progress": 0,
+        "other_completed": 0
       },
       {
         "branch": "economy",
@@ -186,7 +128,8 @@
         "success": 3,
         "failure": 1,
         "cancelled": 12,
-        "in_progress": 0
+        "in_progress": 0,
+        "other_completed": 0
       },
       {
         "branch": "interface",
@@ -195,7 +138,8 @@
         "success": 1,
         "failure": 1,
         "cancelled": 2,
-        "in_progress": 0
+        "in_progress": 0,
+        "other_completed": 0
       },
       {
         "branch": "opponent",
@@ -204,7 +148,18 @@
         "success": 1,
         "failure": 1,
         "cancelled": 2,
-        "in_progress": 0
+        "in_progress": 0,
+        "other_completed": 0
+      },
+      {
+        "branch": "plugins",
+        "total": 4,
+        "completed": 3,
+        "success": 1,
+        "failure": 2,
+        "cancelled": 0,
+        "in_progress": 1,
+        "other_completed": 0
       },
       {
         "branch": "balance",
@@ -213,7 +168,8 @@
         "success": 3,
         "failure": 0,
         "cancelled": 0,
-        "in_progress": 0
+        "in_progress": 0,
+        "other_completed": 0
       },
       {
         "branch": "visuals",
@@ -222,16 +178,8 @@
         "success": 1,
         "failure": 0,
         "cancelled": 2,
-        "in_progress": 0
-      },
-      {
-        "branch": "combat",
-        "total": 2,
-        "completed": 2,
-        "success": 1,
-        "failure": 0,
-        "cancelled": 1,
-        "in_progress": 0
+        "in_progress": 0,
+        "other_completed": 0
       },
       {
         "branch": "bases",
@@ -240,18 +188,70 @@
         "success": 1,
         "failure": 0,
         "cancelled": 1,
-        "in_progress": 0
+        "in_progress": 0,
+        "other_completed": 0
       },
       {
-        "branch": "plugins",
-        "total": 1,
-        "completed": 1,
-        "success": 0,
-        "failure": 1,
-        "cancelled": 0,
-        "in_progress": 0
+        "branch": "combat",
+        "total": 2,
+        "completed": 2,
+        "success": 1,
+        "failure": 0,
+        "cancelled": 1,
+        "in_progress": 0,
+        "other_completed": 0
       }
     ]
   },
-  "source_issue_updated_at": "2026-12-28T14:45:56Z"
+  "validation_history": [
+    {
+      "status": "PASS",
+      "at": "2026-12-29T01:19:23Z"
+    },
+    {
+      "status": "PASS",
+      "at": "2026-12-28T14:53:07Z"
+    },
+    {
+      "status": "UNKNOWN",
+      "at": "2026-12-28T14:52:43Z"
+    },
+    {
+      "status": "PASS",
+      "at": "2026-12-28T14:51:15Z"
+    },
+    {
+      "status": "UNKNOWN",
+      "at": "2026-12-28T14:51:09Z"
+    },
+    {
+      "status": "PASS",
+      "at": "2026-12-28T14:44:38Z"
+    },
+    {
+      "status": "UNKNOWN",
+      "at": "2026-12-28T14:44:36Z"
+    },
+    {
+      "status": "UNKNOWN",
+      "at": "2026-12-28T14:44:16Z"
+    },
+    {
+      "status": "UNKNOWN",
+      "at": "2026-12-28T14:43:53Z"
+    },
+    {
+      "status": "UNKNOWN",
+      "at": "2026-12-28T14:43:48Z"
+    }
+  ],
+  "agents": {
+    "connected": false,
+    "message": "No live heartbeat or usage telemetry configured"
+  },
+  "checkpoints": {
+    "connected": false,
+    "message": "No automated checkpoint feed configured"
+  },
+  "limitations": "Manually verified snapshot; no automatic operations publisher active yet. Counts are actual unique GitHub Actions runs, not predicted required runs."
 }
