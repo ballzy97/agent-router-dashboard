@@ -17,7 +17,7 @@
         "agent-task-router-lite",
         "legacy-gameplay-regression"
       ],
-      "review": "Use exact-SHA code/import/startup evidence only; reconcile older branch variants before integration.",
+      "review": "Use exact-SHA code/import/startup evidence only. Root-project guard merged into main; reconcile older branch variants before integrating them.",
       "availability": "available",
       "entrypoint": "godot-validation.yml",
       "evidence_kind": "Repository workflow; latest recorded exact-candidate validation",
@@ -52,7 +52,7 @@
         "operations-publisher",
         "ci-efficiency-collector"
       ],
-      "review": "One public read-only view; consolidate status/metrics feeds, not private game data.",
+      "review": "One public read-only view; legacy operations consumer migration is pending. Consolidate status/metrics feeds, not private game data.",
       "availability": "available",
       "entrypoint": "Public Agent Router dashboard",
       "evidence_kind": "Public dashboard and sanitized data",
@@ -113,17 +113,17 @@
       "id": "branch-ledger",
       "name": "Branch change ledger",
       "category": "documentation",
-      "lifecycle": "staged",
+      "lifecycle": "operational",
       "usage": "unverified",
       "evidence": null,
       "overlaps_with": [
         "governance-workflow",
         "tool-registry"
       ],
-      "review": "Record major integration changes only; keep task acceptance in selected workflow. Rollout remains separately reviewed.",
-      "availability": "staged_only",
+      "review": "Integrated in main; record major integration changes only. Keep task acceptance in selected workflow.",
+      "availability": "available",
       "entrypoint": ".changes/README.md",
-      "evidence_kind": "Repository staging docs",
+      "evidence_kind": "Verified manual integration; repository documentation",
       "review_priority": "medium"
     },
     {
@@ -164,7 +164,7 @@
       "overlaps_with": [
         "github-actions"
       ],
-      "review": "One on-demand scanner; root guard is enforcement, not a second scan. Historical nested copies require reconciliation.",
+      "review": "One on-demand scanner; root guard is enforcement, not a second scan. Nested cleanup integrated in main; reconcile historical branch copies before integration.",
       "availability": "available",
       "entrypoint": "castle-nested-files skill / scan.py",
       "evidence_kind": "Installed skill; read-only repository scan",
@@ -237,7 +237,7 @@
         "ci-efficiency-collector",
         "router-status-publisher"
       ],
-      "review": "Legacy publisher requires governance migration and trigger reconciliation before authorized operation. Do not dispatch."
+      "review": "Legacy publisher disconnected in main; external dashboard consumer cutover still pending. Do not dispatch or reactivate."
     },
     {
       "id": "ci-efficiency-collector",
@@ -316,24 +316,24 @@
         "parallel-handoff",
         "branch-ledger"
       ],
-      "review": "Canonical rules and selected workflow govern migrated agents. Manual packet integration is authorized; automatic gates and further release remain disabled."
+      "review": "Canonical rules and selected workflow govern migrated agents. Initial main migration is partial; external consumer verification pending. Automatic gates and further release remain disabled."
     },
     {
       "id": "rule-audit",
       "name": "Governance rule consistency audit",
       "category": "governance",
-      "lifecycle": "staged",
-      "availability": "staged_only",
+      "lifecycle": "operational",
+      "availability": "available",
       "usage": "unverified",
       "entrypoint": "audit_rules.py + rules-audit.yml",
-      "evidence_kind": "Repository inventory",
+      "evidence_kind": "Read-only audit integrated in main; manual workflow",
       "review_priority": "medium",
       "overlaps_with": [
         "governance-workflow",
         "castle-playtest-audit",
         "execution-gate"
       ],
-      "review": "Mechanical contradiction/reference check; no proof of semantic or server enforcement; reuse rather than reimplement."
+      "review": "Read-only mechanical contradiction/reference check integrated; external consumer migration incomplete. No proof of semantic or server enforcement; reuse rather than reimplement."
     },
     {
       "id": "execution-gate",
@@ -383,7 +383,7 @@
         "execution-gate",
         "governance-workflow"
       ],
-      "review": "Exclusive owner assignment and acknowledgement; no second claim store; proposal tests are not live enforcement."
+      "review": "Protocol documents migrated; exclusive claims/handoff packet remains staged, mutation authority withheld. No second claim store."
     },
     {
       "id": "ci-evidence-reuse",
@@ -530,7 +530,7 @@
       "note": "Schedule state, not live execution evidence"
     }
   },
-  "inventory_method": "Complete tracked-path inventory across all 16 Castle branches (15 distinct tips), plus subsequent plugins governance delta; reviewed relevant tool/config/workflow variants and installed applicable skills. No binary archive contents, external local dependencies or runtime verification. Scheduled task availability reviewed separately.",
+  "inventory_method": "Complete tracked-path inventory across all 16 Castle branches (15 distinct tips), plus subsequent verified manual integration deltas; reviewed relevant tool/config/workflow variants and installed applicable skills. Initial nested cleanup and branch ledger integrated in main; governance migration partial. Historical branches remain distinct. No binary archive contents, external local dependencies or runtime verification. Scheduled task availability reviewed separately.",
   "dependencies_not_counted": [
     "Godot 4.8",
     "Git / GitHub",
