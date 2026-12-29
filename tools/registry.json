@@ -1,34 +1,43 @@
 {
-  "schema_version": 1,
-  "scope": "Castle Game and agent workflow tooling",
+  "schema_version": 2,
+  "scope": "Castle Game project-specific agent tools, skills, dashboards, workflows and governance controls; distinct invocable capabilities or coordinated tool families; not gameplay modules or individual dependency binaries",
   "snapshot_date": "2026-12-29",
-  "visibility": "public-safe metadata only",
-  "usage_definition": "in_use_now requires a fresh, explicit run/session evidence timestamp; configured or previously used does not count",
+  "visibility": "Public-safe metadata only; no private source/logs/credentials, run details, or personal information",
+  "usage_definition": "Active now requires verified unfinished execution evidence with a fresh timestamp and coverage. Recent use (last 60 minutes) is a separate measure. Paused schedules are not proof that all executions have stopped.",
   "usage_window_minutes": 60,
   "tools": [
     {
       "id": "github-actions",
-      "name": "GitHub Actions validation",
+      "name": "Godot CI validation",
       "category": "ci",
       "lifecycle": "operational",
       "usage": "unverified",
-      "evidence": "https://github.com/ballzy97/castle-game/issues/10",
+      "evidence": null,
       "overlaps_with": [
-        "castle-ci-reviewer"
+        "agent-task-router-lite",
+        "legacy-gameplay-regression"
       ],
-      "review": "Check duplication between CI reviewer and workflow reporter"
+      "review": "Use exact-SHA code/import/startup evidence only; reconcile older branch variants before integration.",
+      "availability": "available",
+      "entrypoint": "godot-validation.yml",
+      "evidence_kind": "Repository workflow; latest recorded exact-candidate validation",
+      "review_priority": "high"
     },
     {
       "id": "workflow-register",
-      "name": "Master workflow register",
+      "name": "Legacy master workflow register (Issue #10)",
       "category": "coordination",
-      "lifecycle": "operational",
+      "lifecycle": "retired",
       "usage": "unverified",
-      "evidence": "https://github.com/ballzy97/castle-game/issues/10",
+      "evidence": null,
       "overlaps_with": [
-        "branch-ledger"
+        "governance-workflow",
+        "operations-publisher"
       ],
-      "review": "Keep task truth here; branch ledger only describes changes"
+      "review": "Historical evidence only; migrate remaining consumers to selected governance workflow.",
+      "availability": "historical_only",
+      "review_priority": "high",
+      "evidence_kind": "Existing tracked tool or documented plan"
     },
     {
       "id": "agent-dashboard",
@@ -38,9 +47,16 @@
       "usage": "unverified",
       "evidence": "https://github.com/ballzy97/agent-router-dashboard",
       "overlaps_with": [
-        "castle-ci-reviewer"
+        "standalone-router-dashboard",
+        "agent-task-router-lite",
+        "operations-publisher",
+        "ci-efficiency-collector"
       ],
-      "review": "Avoid duplicating status polling and summaries"
+      "review": "One public read-only view; consolidate status/metrics feeds, not private game data.",
+      "availability": "available",
+      "entrypoint": "Public Agent Router dashboard",
+      "evidence_kind": "Public dashboard and sanitized data",
+      "review_priority": "high"
     },
     {
       "id": "castle-playtest-developer",
@@ -48,12 +64,15 @@
       "category": "agent",
       "lifecycle": "operational",
       "usage": "unverified",
-      "evidence": "https://github.com/ballzy97/castle-game/issues/10",
+      "evidence": null,
       "overlaps_with": [
         "castle-ci-reviewer",
         "castle-playtest-audit"
       ],
-      "review": "Ensure each scheduled job has one responsibility"
+      "review": "Schedule paused; only owner-assigned work under current canonical workflow.",
+      "availability": "paused",
+      "evidence_kind": "Schedule inspection",
+      "review_priority": "medium"
     },
     {
       "id": "castle-ci-reviewer",
@@ -61,12 +80,17 @@
       "category": "agent",
       "lifecycle": "operational",
       "usage": "unverified",
-      "evidence": "https://github.com/ballzy97/castle-game/issues/10",
+      "evidence": null,
       "overlaps_with": [
         "castle-playtest-developer",
-        "github-actions"
+        "agent-task-router-lite",
+        "github-actions",
+        "castle-playtest-audit"
       ],
-      "review": "Do not rerun successful checks"
+      "review": "Remain paused; diagnose failed validation only; reuse exact-SHA checks.",
+      "availability": "paused",
+      "evidence_kind": "Schedule inspection",
+      "review_priority": "medium"
     },
     {
       "id": "castle-playtest-audit",
@@ -74,35 +98,47 @@
       "category": "agent",
       "lifecycle": "operational",
       "usage": "unverified",
-      "evidence": "https://github.com/ballzy97/castle-game/issues/10",
+      "evidence": null,
       "overlaps_with": [
-        "castle-playtest-developer"
+        "castle-playtest-developer",
+        "castle-ci-reviewer",
+        "rule-audit"
       ],
-      "review": "Keep independent audit read-only"
+      "review": "Remain paused; independent requirements audit, not implementation or CI dispatch.",
+      "availability": "paused",
+      "evidence_kind": "Schedule inspection",
+      "review_priority": "medium"
     },
     {
       "id": "branch-ledger",
       "name": "Branch change ledger",
       "category": "documentation",
       "lifecycle": "staged",
-      "usage": "not_active",
-      "evidence": "https://github.com/ballzy97/castle-game/pull/32",
+      "usage": "unverified",
+      "evidence": null,
       "overlaps_with": [
-        "workflow-register"
+        "governance-workflow",
+        "tool-registry"
       ],
-      "review": "plugins-only until owner approves rollout"
+      "review": "Record major integration changes only; keep task acceptance in selected workflow. Rollout remains separately reviewed.",
+      "availability": "staged_only",
+      "entrypoint": ".changes/README.md",
+      "evidence_kind": "Repository staging docs",
+      "review_priority": "medium"
     },
     {
       "id": "citadel",
       "name": "Citadel balance dashboard",
       "category": "balancing",
-      "lifecycle": "planned_or_in_development",
+      "lifecycle": "staged",
       "usage": "unverified",
       "evidence": null,
-      "overlaps_with": [
-        "agent-dashboard"
-      ],
-      "review": "Verify source and implementation before marking operational"
+      "overlaps_with": [],
+      "review": "Standalone local profile editor exists. No runtime profile loader; baseline and schema must be reviewed before separate integration.",
+      "availability": "staged_only",
+      "entrypoint": "citadel.html",
+      "evidence_kind": "Repository plugin documentation and standalone editor",
+      "review_priority": "medium"
     },
     {
       "id": "faction-graphics-pipeline",
@@ -110,9 +146,13 @@
       "category": "production",
       "lifecycle": "planned",
       "usage": "not_active",
-      "evidence": "https://github.com/ballzy97/castle-game/issues/30",
+      "evidence": null,
       "overlaps_with": [],
-      "review": "Wait for owner playtest feedback"
+      "review": "Planning only until authorized tooling transition and representative art direction are approved.",
+      "availability": "held",
+      "review_priority": "medium",
+      "entrypoint": "Graphics preproduction workstream",
+      "evidence_kind": "Existing tracked tool or documented plan"
     },
     {
       "id": "castle-nested-files",
@@ -124,8 +164,454 @@
       "overlaps_with": [
         "github-actions"
       ],
-      "review": "On-demand, read-only comparison of Godot project layouts and partial file copies. Use existing validation for enforcement. No recurring job or log."
+      "review": "One on-demand scanner; root guard is enforcement, not a second scan. Historical nested copies require reconciliation.",
+      "availability": "available",
+      "entrypoint": "castle-nested-files skill / scan.py",
+      "evidence_kind": "Installed skill; read-only repository scan",
+      "review_priority": "high"
+    },
+    {
+      "id": "agent-task-router-lite",
+      "name": "Agent Task Router Lite",
+      "category": "agent",
+      "lifecycle": "operational",
+      "availability": "available",
+      "usage": "unverified",
+      "entrypoint": "agent-task-router-lite skill + agent_router_lite.py",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "high",
+      "overlaps_with": [
+        "github-actions",
+        "standalone-router-dashboard",
+        "master-release-preflight",
+        "castle-ci-reviewer"
+      ],
+      "review": "Reuse read-only exact-SHA evidence; task recommendation/handoff is not actual dispatch."
+    },
+    {
+      "id": "standalone-router-dashboard",
+      "name": "Standalone Router Lite dashboard",
+      "category": "observability",
+      "lifecycle": "staged",
+      "availability": "staged_only",
+      "usage": "unverified",
+      "entrypoint": "dashboard/index.html (isolated tooling workspace)",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "medium",
+      "overlaps_with": [
+        "agent-dashboard",
+        "agent-task-router-lite"
+      ],
+      "review": "Compare duplicate validation views; prefer one public status feed and keep private inspection local."
+    },
+    {
+      "id": "router-status-publisher",
+      "name": "CI validation status publisher",
+      "category": "observability",
+      "lifecycle": "operational",
+      "availability": "available",
+      "usage": "unverified",
+      "entrypoint": "Godot CI reporting job",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "medium",
+      "overlaps_with": [
+        "agent-dashboard",
+        "operations-publisher",
+        "ci-efficiency-collector"
+      ],
+      "review": "Publish one sanitized validation outcome; do not equate report age with current HEAD acceptance."
+    },
+    {
+      "id": "operations-publisher",
+      "name": "Sanitized operations publisher",
+      "category": "observability",
+      "lifecycle": "operational",
+      "availability": "blocked_by_policy",
+      "usage": "unverified",
+      "entrypoint": "publish-agent-operations.yml",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "high",
+      "overlaps_with": [
+        "workflow-register",
+        "governance-workflow",
+        "ci-efficiency-collector",
+        "router-status-publisher"
+      ],
+      "review": "Legacy publisher requires governance migration and trigger reconciliation before authorized operation. Do not dispatch."
+    },
+    {
+      "id": "ci-efficiency-collector",
+      "name": "CI efficiency collector",
+      "category": "observability",
+      "lifecycle": "operational",
+      "availability": "blocked_by_policy",
+      "usage": "unverified",
+      "entrypoint": "publish_ci_efficiency.py",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "high",
+      "overlaps_with": [
+        "operations-publisher",
+        "router-status-publisher"
+      ],
+      "review": "Reuse the collector for aggregate metrics; avoid duplicate API scans or writes; verify current governance inputs."
+    },
+    {
+      "id": "router-pages-deploy",
+      "name": "Router dashboard Pages deployment",
+      "category": "deployment",
+      "lifecycle": "staged",
+      "availability": "held",
+      "usage": "unverified",
+      "entrypoint": "publish-router-dashboard.yml",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "high",
+      "overlaps_with": [
+        "agent-dashboard"
+      ],
+      "review": "Publication only with owner approval; distinguish dashboard deployment from game release."
+    },
+    {
+      "id": "token-budget",
+      "name": "Token budget and status utilities",
+      "category": "efficiency",
+      "lifecycle": "operational",
+      "availability": "available",
+      "usage": "unverified",
+      "entrypoint": "tokens.cjs + chat-token-status.cjs",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "medium",
+      "overlaps_with": [
+        "e3-minimal-logging"
+      ],
+      "review": "One family: shared reader, wrapper and on-demand display. Verify reader availability; keep counters local; do not count copied scripts separately."
+    },
+    {
+      "id": "e3-minimal-logging",
+      "name": "E3 Minimal Logging",
+      "category": "skill",
+      "lifecycle": "operational",
+      "availability": "available",
+      "usage": "unverified",
+      "entrypoint": "e3-minimal-logging skill",
+      "evidence_kind": "Installed cross-project skill",
+      "review_priority": "low",
+      "overlaps_with": [
+        "token-budget",
+        "tool-registry"
+      ],
+      "review": "Apply on demand; no per-tool heartbeat, routine writes, or extra polling."
+    },
+    {
+      "id": "governance-workflow",
+      "name": "Project rules and selected workflow register",
+      "category": "coordination",
+      "lifecycle": "operational",
+      "availability": "available",
+      "usage": "unverified",
+      "entrypoint": "Project rules / active workflow pointer",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "high",
+      "overlaps_with": [
+        "workflow-register",
+        "parallel-handoff",
+        "branch-ledger"
+      ],
+      "review": "Canonical rules and selected workflow govern migrated agents. Manual packet integration is authorized; automatic gates and further release remain disabled."
+    },
+    {
+      "id": "rule-audit",
+      "name": "Governance rule consistency audit",
+      "category": "governance",
+      "lifecycle": "staged",
+      "availability": "staged_only",
+      "usage": "unverified",
+      "entrypoint": "audit_rules.py + rules-audit.yml",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "medium",
+      "overlaps_with": [
+        "governance-workflow",
+        "castle-playtest-audit",
+        "execution-gate"
+      ],
+      "review": "Mechanical contradiction/reference check; no proof of semantic or server enforcement; reuse rather than reimplement."
+    },
+    {
+      "id": "execution-gate",
+      "name": "Master execution gate prototype",
+      "category": "governance",
+      "lifecycle": "staged",
+      "availability": "held",
+      "usage": "unverified",
+      "entrypoint": "execution-gate.py",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "high",
+      "overlaps_with": [
+        "parallel-handoff",
+        "rule-audit",
+        "ci-evidence-reuse",
+        "bounded-conflict-policy"
+      ],
+      "review": "Read-only status during manual plugin migration. No claim, takeover, automatic task dispatch or independent ownership ledger."
+    },
+    {
+      "id": "master-release-preflight",
+      "name": "Master release preflight",
+      "category": "governance",
+      "lifecycle": "staged",
+      "availability": "staged_only",
+      "usage": "unverified",
+      "entrypoint": "master_release_gate.py + master-release-preflight.yml",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "medium",
+      "overlaps_with": [
+        "agent-task-router-lite",
+        "execution-gate"
+      ],
+      "review": "Read-only exact-candidate and CI checks; never publishes or confers release authority."
+    },
+    {
+      "id": "parallel-handoff",
+      "name": "Parallel assignment and handoff protocol",
+      "category": "coordination",
+      "lifecycle": "staged",
+      "availability": "staged_only",
+      "usage": "unverified",
+      "entrypoint": "Parallel execution protocol",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "medium",
+      "overlaps_with": [
+        "execution-gate",
+        "governance-workflow"
+      ],
+      "review": "Exclusive owner assignment and acknowledgement; no second claim store; proposal tests are not live enforcement."
+    },
+    {
+      "id": "ci-evidence-reuse",
+      "name": "Exact-SHA CI evidence reuse",
+      "category": "governance",
+      "lifecycle": "planned_or_in_development",
+      "availability": "held",
+      "usage": "not_active",
+      "entrypoint": "Governance pilot proposal",
+      "evidence_kind": "Governance proposal only",
+      "review_priority": "medium",
+      "overlaps_with": [
+        "github-actions",
+        "agent-task-router-lite",
+        "execution-gate"
+      ],
+      "review": "Draft predicate; verify executable acceptance and integrate into existing gate rather than add a workflow."
+    },
+    {
+      "id": "bounded-conflict-policy",
+      "name": "Bounded disjoint-write conflict handling",
+      "category": "governance",
+      "lifecycle": "planned_or_in_development",
+      "availability": "held",
+      "usage": "not_active",
+      "entrypoint": "Governance pilot proposal",
+      "evidence_kind": "Governance proposal only",
+      "review_priority": "medium",
+      "overlaps_with": [
+        "execution-gate",
+        "parallel-handoff"
+      ],
+      "review": "Draft policy; bounded reconciliation, no force overwrite or retry loop."
+    },
+    {
+      "id": "milestone-projection",
+      "name": "Milestone progress projection",
+      "category": "observability",
+      "lifecycle": "planned_or_in_development",
+      "availability": "held",
+      "usage": "not_active",
+      "entrypoint": "Governance pilot proposal",
+      "evidence_kind": "Governance proposal only",
+      "review_priority": "medium",
+      "overlaps_with": [
+        "governance-workflow",
+        "operations-publisher",
+        "agent-dashboard"
+      ],
+      "review": "Reuse canonical records with idempotent projection; offline proposal evidence is not deployment."
+    },
+    {
+      "id": "legacy-gameplay-regression",
+      "name": "Legacy gameplay regression suite",
+      "category": "qa",
+      "lifecycle": "retired",
+      "availability": "historical_only",
+      "usage": "unverified",
+      "entrypoint": "tests/integration.gd",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "high",
+      "overlaps_with": [
+        "github-actions"
+      ],
+      "review": "Retired from routine CI by owner; retain prior evidence and require explicit authorization to run."
+    },
+    {
+      "id": "visual-snapshot",
+      "name": "Scenario screenshot capture",
+      "category": "qa",
+      "lifecycle": "retired",
+      "availability": "historical_only",
+      "usage": "unverified",
+      "entrypoint": "visual-snapshot.yml + tests/snapshot.gd",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "high",
+      "overlaps_with": [
+        "github-actions",
+        "windows-playtest"
+      ],
+      "review": "Historical automated scenario QA; do not revive or dispatch. Static owner screenshots are separate."
+    },
+    {
+      "id": "endurance",
+      "name": "Gameplay endurance suite",
+      "category": "qa",
+      "lifecycle": "retired",
+      "availability": "historical_only",
+      "usage": "unverified",
+      "entrypoint": "endurance.yml + tests/endurance.gd",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "high",
+      "overlaps_with": [
+        "github-actions",
+        "legacy-gameplay-regression"
+      ],
+      "review": "Retired from routine use. Older branch workflow triggers need reconciliation before new pushes."
+    },
+    {
+      "id": "windows-playtest",
+      "name": "Owner physical playtest and acceptance checklist",
+      "category": "qa",
+      "lifecycle": "operational",
+      "availability": "available",
+      "usage": "unverified",
+      "entrypoint": "Windows playtest checklist",
+      "evidence_kind": "Repository inventory",
+      "review_priority": "low",
+      "overlaps_with": [
+        "master-release-preflight",
+        "visual-snapshot"
+      ],
+      "review": "Manual acceptance only, not repeated automated gameplay; capture feedback and bind approval to candidate."
+    },
+    {
+      "id": "tool-registry",
+      "name": "Agent Tool Registry",
+      "category": "coordination",
+      "lifecycle": "operational",
+      "availability": "available",
+      "usage": "unverified",
+      "entrypoint": "tools/registry.json",
+      "evidence_kind": "Registry files in agent repository",
+      "review_priority": "low",
+      "overlaps_with": [
+        "branch-ledger",
+        "governance-workflow"
+      ],
+      "review": "One public-safe catalog; record capabilities and lifecycle, not task status or source contents. Live telemetry not connected."
     }
   ],
-  "activity_events": []
+  "activity_events": [],
+  "activity_feed": {
+    "status": "not_connected",
+    "coverage": "unknown",
+    "active_now": null,
+    "recent_distinct_tools": null,
+    "schedule_observation": {
+      "scope": "Three Castle-specific scheduled automations",
+      "enabled": 0,
+      "total": 3,
+      "status": "all_paused",
+      "observed_date": "2026-12-29",
+      "note": "Schedule state, not live execution evidence"
+    }
+  },
+  "inventory_method": "Complete tracked-path inventory across all 16 Castle branches (15 distinct tips), plus subsequent plugins governance delta; reviewed relevant tool/config/workflow variants and installed applicable skills. No binary archive contents, external local dependencies or runtime verification. Scheduled task availability reviewed separately.",
+  "dependencies_not_counted": [
+    "Godot 4.8",
+    "Git / GitHub",
+    "Python",
+    "Node.js",
+    "Bash / PowerShell",
+    "GitHub connector"
+  ],
+  "comparison_groups": [
+    {
+      "area": "Validation evidence",
+      "ids": [
+        "github-actions",
+        "agent-task-router-lite",
+        "standalone-router-dashboard",
+        "master-release-preflight",
+        "castle-ci-reviewer",
+        "ci-evidence-reuse"
+      ],
+      "decision": "Reuse a single exact-SHA evidence contract. Checks, release approval, and presentation remain distinct."
+    },
+    {
+      "area": "Status and metrics",
+      "ids": [
+        "agent-dashboard",
+        "standalone-router-dashboard",
+        "router-status-publisher",
+        "operations-publisher",
+        "ci-efficiency-collector",
+        "milestone-projection"
+      ],
+      "decision": "Prefer one sanitized publisher route and one dashboard; migrate legacy consumer before use."
+    },
+    {
+      "area": "Work authority and ownership",
+      "ids": [
+        "workflow-register",
+        "governance-workflow",
+        "parallel-handoff",
+        "execution-gate",
+        "bounded-conflict-policy",
+        "branch-ledger",
+        "tool-registry"
+      ],
+      "decision": "One authority and one assignment record; change summaries and tool inventory remain separate."
+    },
+    {
+      "area": "Scheduled agents",
+      "ids": [
+        "castle-playtest-developer",
+        "castle-ci-reviewer",
+        "castle-playtest-audit"
+      ],
+      "decision": "All three schedules paused on review. Distinct implementation, failure diagnosis, and independent audit roles; no overlapping recurring scans."
+    },
+    {
+      "area": "Budget and logging",
+      "ids": [
+        "token-budget",
+        "e3-minimal-logging"
+      ],
+      "decision": "Use shared utilities on demand; do not count historical copies as additional tools."
+    },
+    {
+      "area": "Legacy QA",
+      "ids": [
+        "legacy-gameplay-regression",
+        "visual-snapshot",
+        "endurance",
+        "github-actions"
+      ],
+      "decision": "Retain historical code and evidence; reconcile stale branch triggers before any authorized integration. No simulation."
+    },
+    {
+      "area": "Nested project duplicates",
+      "ids": [
+        "castle-nested-files",
+        "github-actions",
+        "token-budget"
+      ],
+      "decision": "Use root utilities once. On-demand scan diagnoses copied paths; staged root-project guard enforces layout. Do not delete or integrate yet."
+    }
+  ]
 }
